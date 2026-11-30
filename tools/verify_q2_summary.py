@@ -9,7 +9,7 @@ sex=r['성별코드'].to_numpy(); age=r['연령대코드(5세단위)'].to_numpy(
 smk=r['흡연상태'].to_numpy(); drk=r['음주여부'].to_numpy()
 abn=np.where(sex==1,g>63,g>35)
 S={'전체':None,'남':1,'여':2}; D={'전체':None,'음주':1,'비음주':0}; K={'비흡연':1,'과거 흡연':2,'현재 흡연':3}
-d=json.load(open('q2_summary.json'))
+d=json.load(open('data/q2_summary.json'))
 A={a:c for c,a in zip(range(5,19),d['ages'])}
 bad=0
 for row in d['rows']:

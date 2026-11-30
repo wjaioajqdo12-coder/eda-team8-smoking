@@ -38,8 +38,8 @@
 | `index.html` | 웹 첫 화면 (대시보드·발표자료 링크) |
 | `dashboard.html` | 질문 2 대시보드: 성별·음주·연령대 필터, KPI, 차트, 표준화 패널(기준 구성 선택), 근거 표, 출처·한계 |
 | `slides.html` | HTML 발표자료 18장 |
-| `q1_*.png`, `q2_*.png`, `q3_*.png` | 발표자료에 쓰는 그림 (각 노트북에서 만든 그림) |
-| `q2_summary.csv` | 대시보드 집계표 (405칸). `q2_summary.json`은 같은 값 |
-| `make_q2_summary.py` | 원자료로 대시보드 집계표를 만드는 코드 |
-| `verify_q2_summary.py` | 집계표를 다른 계산 경로로 다시 계산해 대조하는 코드 |
+| `img/` | 발표자료에 쓰는 그림 (각 노트북에서 만든 그림) |
+| `data/q2_summary.csv` | 대시보드 집계표 (405칸). `data/q2_summary.json`은 같은 값 |
+| `tools/make_q2_summary.py` | 원자료로 대시보드 집계표를 만드는 코드 |
+| `tools/verify_q2_summary.py` | 집계표를 다른 계산 경로로 다시 계산해 대조하는 코드 |
 | `검증로그_대시보드.md` | 대시보드·발표자료 검증 로그 |
