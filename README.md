@@ -2,6 +2,11 @@
 
 자료탐색방법론 기말 팀 프로젝트 · 8조 (이동규, 이하늘, 정형기)
 
+## 웹 결과물 (GitHub Pages)
+- 첫 화면: https://wjaioajqdo12-coder.github.io/eda-team8-smoking/
+- 대시보드 (질문 2): https://wjaioajqdo12-coder.github.io/eda-team8-smoking/dashboard.html
+- 발표자료: https://wjaioajqdo12-coder.github.io/eda-team8-smoking/slides.html (← → 넘기기, T 목차, N 발표자 노트, PDF 버튼)
+
 ## 자료
 - 자료명: 국민건강보험공단_건강검진정보 (2023년)
 - 제공기관: 국민건강보험공단
@@ -28,5 +33,13 @@
 | `hc2023.zip` | 원자료 (용량 때문에 Releases의 `data`에 있음) |
 | `00_데이터정리.ipynb` | 변수 선택, 코드값·결측 점검, 정리 파일 저장 |
 | `01_질문1_간수치분포.ipynb` | 질문 1: 간 수치 3종 분포, 로그·제곱근·역수 변환 비교, 변환 전후 Q-Q plot, 검증 3건 |
-| `02_질문2_흡연과간수치.ipynb` | 질문 2: 흡연 상태별 감마지티피, 성별·음주·연령대 층화, 검증 3건 |
+| `02_질문2_흡연과간수치.ipynb` | 질문 2: 흡연 상태별 감마지티피, 성별·음주·연령대 층화, 정상치 초과 비율의 가중평균·표준화, 검증 3건 + 추가 검증 3건 |
 | `03_질문3_시도별흡연율.ipynb` | 질문 3: 17개 시도 현재 흡연율, 성별·연령대 층화와 표준화율, 검증 3건 |
+| `index.html` | 웹 첫 화면 (대시보드·발표자료 링크) |
+| `dashboard.html` | 질문 2 대시보드: 성별·음주·연령대 필터, KPI, 차트, 표준화 패널(기준 구성 선택), 근거 표, 출처·한계 |
+| `slides.html` | HTML 발표자료 18장 |
+| `img/` | 발표자료에 쓰는 그림 (각 노트북에서 만든 그림) |
+| `data/q2_summary.csv` | 대시보드 집계표 (405칸). `data/q2_summary.json`은 같은 값 |
+| `tools/make_q2_summary.py` | 원자료로 대시보드 집계표를 만드는 코드 |
+| `tools/verify_q2_summary.py` | 집계표를 다른 계산 경로로 다시 계산해 대조하는 코드 |
+| `검증로그_대시보드.md` | 대시보드·발표자료 검증 로그 |

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흡연자의 간 수치가 높은 건 담배 탓일까, 술 탓일까? · 자료탐색방법론 8조</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--ink:#222;--ink2:#555B68;--ink3:#8A90A0;--line:#DADDE6;--bg:#F5F5F5;--card:#fff;--blue:#3A59D1;--tint:#E9EDFB;--red:#D1493A}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#1c1f26;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink)}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .slide{position:absolute;width:1600px;height:900px;background:var(--bg);overflow:hidden;display:none;transform-origin:center center}
+  .slide.on{display:block}
+  /* common frame */
+  .slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--blue)}
+  .pg{position:absolute;right:0;bottom:8px;background:var(--blue);color:#fff;font-size:15px;font-weight:600;padding:10px 26px 8px 46px;clip-path:polygon(28px 0,100% 0,100% 100%,0 100%)}
+  .hd{position:absolute;left:90px;right:90px;top:62px;display:flex;align-items:baseline;gap:22px;border-bottom:1px solid var(--line);padding-bottom:26px}
+  .hd h2{margin:0;font-size:50px;font-weight:700;letter-spacing:-.03em;display:flex;align-items:center;gap:16px}
+  .hd h2::before{content:"";width:22px;height:14px;border-left:5px solid var(--blue);border-bottom:5px solid var(--blue);transform:rotate(-45deg) translateY(-6px)}
+  .hd p{margin:0;font-size:19px;color:var(--ink3)}
+  .body{position:absolute;left:90px;right:90px;top:200px;bottom:70px}
+  .fig{background:#fff;border:1px solid #E4E7F2;border-radius:18px;box-shadow:0 4px 14px rgba(30,40,80,.06);display:flex;align-items:center;justify-content:center;padding:16px}
+  .fig img{max-width:100%;max-height:100%;display:block}
+  .big{font-size:50px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:0}
+  .big b,.blue{color:var(--blue)}
+  .txt{font-size:22px;line-height:1.65;color:var(--ink2)}
+  .txt p{margin:0 0 12px}
+  .rule{height:1px;background:var(--line);margin:26px 0}
+  b{font-weight:700}
+  /* layouts */
+  .cover h1{position:absolute;left:150px;top:200px;margin:0;font-size:84px;line-height:1.25;letter-spacing:-.04em;font-weight:700}
+  .cover .s1{position:absolute;left:150px;top:440px;font-size:28px;color:var(--ink)}
+  .cover .s2{position:absolute;left:150px;top:490px;font-size:20px;color:var(--ink3)}
+  .meta{position:absolute;left:150px;top:600px;border-top:3px solid var(--blue);border-bottom:3px solid var(--blue);font-size:20px}
+  .meta div{display:flex;padding:12px 0}
+  .meta div+div{border-top:1px solid #9fb0ec}
+  .meta span:first-child{width:110px;text-align:center;border-right:1px solid #9fb0ec;color:var(--ink2)}
+  .meta span:last-child{padding:0 34px 0 22px}
+  .index .lt{position:absolute;left:150px;top:150px}
+  .index .lt h1{margin:0;font-size:96px;color:var(--blue);letter-spacing:-.02em;line-height:1}
+  .index .lt h3{margin:8px 0 0;font-size:44px;font-weight:500}
+  .index .lt p{color:var(--ink3);font-size:18px}
+  .index ol{position:absolute;left:640px;right:150px;top:150px;list-style:none;margin:0;padding:0}
+  .index li{display:flex;align-items:center;gap:24px;font-size:32px;height:82px;cursor:pointer}
+  .index li em{font-style:normal;color:var(--blue);font-weight:700;font-size:26px;width:44px}
+  .index li i{flex:1;height:1px;background:var(--line)}
+  .index li small{color:var(--ink3);font-size:24px;width:56px;text-align:right}
+  .quote{text-align:center}
+  .quote .mark{position:absolute;left:50%;top:120px;transform:translateX(-50%);width:66px;height:66px;border-radius:50%;background:var(--blue);color:#fff;font-size:54px;line-height:84px;font-family:Georgia,serif}
+  .quote h1{position:absolute;left:100px;right:100px;top:240px;margin:0;font-size:68px;font-weight:500;line-height:1.35;letter-spacing:-.03em}
+  .quote p{position:absolute;left:100px;right:100px;top:680px;font-size:22px;color:var(--ink3)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;height:100%}
+  .cards>div{background:var(--tint);padding:42px 40px;border-radius:4px}
+  .cards>div:nth-child(2){background:#E6E6E6}
+  .cards .lab{font-size:19px;color:var(--ink2)}
+  .cards h3{font-size:38px;line-height:1.3;margin:14px 0 22px;font-weight:600;letter-spacing:-.02em;padding-bottom:22px;border-bottom:2px solid var(--blue)}
+  .cards p{font-size:21px;line-height:1.65;color:var(--ink2);margin:0 0 8px}
+  .g4{display:grid;grid-template-columns:1fr 1fr;gap:20px;height:100%}
+  .g4>div{border:2px solid #9fb0ec;padding:30px 34px;background:#fafafa}
+  .g4 h3{margin:0 0 18px;font-size:30px;font-weight:600;display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:2px solid #c8d1f3}
+  .g4 h3 span{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .g4 p{margin:0;font-size:21px;line-height:1.65;color:var(--ink2)}
+  .photo{display:grid;gap:56px;height:100%}
+  .photo .fig{height:100%}
+  .album{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;height:100%}
+  .album .fig{height:330px}
+  .album h3{text-align:center;font-size:30px;font-weight:600;margin:30px 0 12px}
+  .album p{text-align:center;font-size:20px;line-height:1.6;color:var(--ink2);margin:0 10px}
+  .sec h3{font-size:32px;font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+  .sec h3::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 6px var(--blue),inset 0 0 0 9px #fff}
+  .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .boxes>div{border:1px solid var(--line);background:#fafafa}
+  .boxes h4{margin:0;background:var(--tint);text-align:center;font-size:24px;font-weight:600;padding:18px}
+  .boxes p{margin:0;padding:22px;text-align:center;font-size:20px;line-height:1.65;color:var(--ink2)}
+  table{width:100%;border-collapse:collapse;font-size:23px}
+  th,td{border:1px solid #B8B8B8;padding:34px 24px;line-height:1.5;vertical-align:middle}
+  thead th{background:var(--tint);color:var(--blue);font-weight:600}
+  tbody th{background:#F3F4FA;width:200px}
+  tbody td{background:#fff}
+  .list .lead{font-size:24px;line-height:1.65;color:var(--ink2);text-align:center;margin:0 60px 34px}
+  .list .item{background:#E9E9E9;border-radius:4px;padding:44px 40px;margin-bottom:26px;font-size:28px;display:flex;gap:18px;align-items:center}
+  .list .item b{color:var(--blue);white-space:nowrap}
+  .tl{position:relative;height:100%}
+  .tl .axis{position:absolute;left:0;right:0;top:300px;height:1px;background:var(--line)}
+  .tl .st{position:absolute;width:300px;text-align:center}
+  .tl .st .no{position:absolute;left:50%;transform:translateX(-50%);width:66px;height:60px;border-radius:8px;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .tl h4{font-size:32px;font-weight:500;margin:0 0 12px;line-height:1.3}
+  .tl p{font-size:20px;color:var(--ink2);margin:0;line-height:1.55}
+  .split{display:grid;grid-template-columns:440px 1px 1fr;gap:70px;height:100%;align-items:center}
+  .split .vl{height:100%;background:var(--line)}
+  .end h1{position:absolute;left:150px;top:250px;margin:0;font-size:120px;line-height:1.15;letter-spacing:-.04em;font-weight:500}
+  .end h1 b{color:var(--blue)}
+  .end .s2{position:absolute;left:150px;top:560px;font-size:20px;color:var(--ink3)}
+  .end .meta{top:620px}
+  .cover .date,.end .date{position:absolute;right:0;bottom:8px;background:var(--blue);color:#fff;font-size:15px;font-weight:600;padding:10px 26px 8px 60px;clip-path:polygon(40px 0,100% 0,100% 100%,0 100%)}
+  a.lnk{color:var(--blue);font-weight:600;text-decoration:none}
+  .notes{display:none}
+  /* UI */
+  #bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(20,22,28,.82);padding:6px;border-radius:10px;z-index:20;opacity:.15;transition:opacity .2s}
+  #bar:hover,#bar:focus-within{opacity:1}
+  #bar button{background:none;border:0;color:#fff;font:inherit;font-size:14px;padding:7px 12px;border-radius:6px;cursor:pointer}
+  #bar button:hover{background:rgba(255,255,255,.15)}
+  #bar span{color:#cfd3dc;font-size:14px;padding:7px 8px;min-width:64px;text-align:center}
+  #toc{position:fixed;inset:0;background:rgba(10,12,18,.6);display:none;z-index:30;align-items:center;justify-content:center}
+  #toc.on{display:flex}
+  #toc div{background:#fff;border-radius:14px;padding:26px 30px;width:min(560px,92vw);max-height:84vh;overflow:auto}
+  #toc h3{margin:0 0 12px;font-size:20px}
+  #toc ol{margin:0;padding-left:26px}
+  #toc li{padding:7px 0;font-size:16px;cursor:pointer}
+  #toc li:hover{color:var(--blue)}
+  #toc li.cur{color:var(--blue);font-weight:700}
+  #toc p{font-size:13px;color:var(--ink3);margin:14px 0 0}
+  #np{position:fixed;left:0;right:0;bottom:0;background:#111;color:#e8e8e8;font-size:17px;line-height:1.6;padding:16px 24px 64px;display:none;z-index:15;max-height:34vh;overflow:auto}
+  #np.on{display:block}
+  @media print{
+    @page{size:1600px 900px;margin:0}
+    html,body{background:#fff;height:auto}
+    #stage{position:static;display:block}
+    .slide{display:block!important;position:relative;transform:none!important;page-break-after:always;break-after:page}
+    #bar,#toc,#np{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide cover" data-title="표지">
+  <h1>흡연자의 간 수치가 높은 건<br><span class="blue">담배 탓일까, 술 탓일까?</span></h1>
+  <div class="s1">국민건강보험공단 2023년 건강검진 100만 명으로 본 흡연·음주·간 수치</div>
+  <div class="s2">자료탐색방법론 기말 팀 프로젝트</div>
+  <div class="meta"><div><span>소속</span><span>경기대 응용통계학 · 8조</span></div><div><span>팀원</span><span>이동규 · 이하늘 · 정형기</span></div></div>
+  <div class="date">2026. 12. 14.</div>
+  <aside class="notes">오늘 발표 주제는 흡연자의 간 수치가 높은 것이 담배 때문인지, 술 때문인지입니다. 국민건강보험공단의 2023년 건강검진 자료 100만 명을 썼고, 질문 세 개로 나눠 분석했습니다.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide index" data-title="목차">
+  <div class="lt"><h1>INDEX</h1><h3>목차</h3><p>세 가지 질문과 검증 순서로 진행합니다</p></div>
+  <ol>
+    <li data-go="4"><em>01</em>질문과 자료<i></i><small>4p</small></li>
+    <li data-go="5"><em>02</em>정리 기준<i></i><small>5p</small></li>
+    <li data-go="6"><em>03</em>질문 1 · 간 수치 분포<i></i><small>6p</small></li>
+    <li data-go="8"><em>04</em>질문 2 · 흡연과 간 수치<i></i><small>8p</small></li>
+    <li data-go="12"><em>05</em>질문 3 · 시도별 흡연율<i></i><small>12p</small></li>
+    <li data-go="14"><em>06</em>검증<i></i><small>14p</small></li>
+    <li data-go="15"><em>07</em>결론 · 재현 · AI 활용<i></i><small>15p</small></li>
+  </ol>
+  <div class="pg">PAGE 02</div>
+  <aside class="notes">질문과 자료, 정리 기준을 먼저 설명하고 질문 1, 2, 3 순서로 결과를 봅니다. 마지막에 검증, 결론, 재현 방법을 정리합니다.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide quote" data-title="질문 던지기">
+  <div class="mark">“</div>
+  <h1>흡연자는 간 수치가 더 높습니다<br>그런데 흡연자는 <b class="blue">남성과 음주자</b>도<br>훨씬 많습니다<br>담배 탓일까요, 술 탓일까요?</h1>
+  <p>겉으로 보이는 차이를 그대로 믿지 않고, 성별·음주·연령이 같은 사람끼리 나눠 다시 봤습니다</p>
+  <div class="pg">PAGE 03</div>
+  <aside class="notes">흡연자의 간 수치가 높다는 건 쉽게 확인됩니다. 하지만 흡연자 중에는 남성과 술 마시는 사람이 훨씬 많아서, 이 차이가 담배 때문인지 바로 말할 수 없습니다. 그래서 같은 조건끼리 나눠 보는 층화를 중심으로 분석했습니다.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="질문과 자료">
+  <div class="hd"><h2>질문과 자료</h2><p>국민건강보험공단 건강검진정보 2023년 · 무작위 100만 명</p></div>
+  <div class="body"><div class="cards">
+    <div><div class="lab">질문 1</div><h3>간 수치는<br>어떻게 분포할까?</h3><p>감마지티피·AST·ALT의 모양을 5수요약과 왜도로 보고, 로그 변환으로 얼마나 대칭이 되는지 확인합니다</p><p>분석 이동규</p></div>
+    <div><div class="lab">질문 2</div><h3>흡연자 간 수치<br>정말 더 높을까?</h3><p>흡연 상태별 감마지티피를 비교하고, 성별과 음주 여부가 같은 사람끼리 나눠 다시 봅니다</p><p>분석 정형기</p></div>
+    <div><div class="lab">질문 3</div><h3>지역 흡연율 차이<br>진짜일까?</h3><p>17개 시도의 현재 흡연율을 비교하고, 성별·연령대 구성을 맞춰도 순서가 유지되는지 봅니다</p><p>분석 이하늘</p></div>
+  </div></div>
+  <div class="pg">PAGE 04</div>
+  <aside class="notes">자료는 국민건강보험공단이 공개한 2023년 건강검진 표본 100만 명입니다. 한 행이 검진받은 사람 한 명입니다. 질문은 세 개입니다. 간 수치의 분포와 로그 변환, 흡연과 간 수치를 성별·음주로 나눈 비교, 시도별 흡연율을 성별·연령대로 나눈 비교입니다.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="자료와 정리 기준">
+  <div class="hd"><h2>자료와 정리 기준</h2><p>분석 전에 정한 원칙</p></div>
+  <div class="body"><div class="g4">
+    <div><h3><span>1</span>사용한 변수</h3><p>성별·연령대·시도, 간 수치 3종(IU/L), 흡연 상태, 음주 여부. 음주는 마시는지만 있고 양은 없습니다</p></div>
+    <div><h3><span>2</span>결측 처리</h3><p>질문마다 필요한 열에서만 뺐습니다. 질문 2는 994,054명, 질문 3은 999,911명을 분석했습니다</p></div>
+    <div><h3><span>3</span>9999 값</h3><p>결측 표시로 예상했지만 13명 모두 다른 간 수치도 높아 실제 값으로 보고, 지우지 않고 표시만 했습니다</p></div>
+    <div><h3><span>4</span>재현</h3><p>원본 zip을 GitHub Releases에 올렸고, 노트북이 직접 내려받아 새 Colab에서도 같은 결과가 나옵니다</p></div>
+  </div></div>
+  <div class="pg">PAGE 05</div>
+  <aside class="notes">정리 원칙은 네 가지입니다. 음주 변수는 마시는지 여부만 있어서 질문 2의 한계와 연결됩니다. 결측은 질문마다 필요한 열에서만 빼서 질문마다 인원이 조금 다릅니다. 감마지티피 최댓값 9999는 처음에 결측 표시로 예상했지만, 13명 모두 AST나 ALT도 정상치를 넘어 실제 값으로 판단했습니다. 모든 노트북은 새 Colab에서 첫 셀부터 재현됩니다.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="질문 1 · 간 수치 분포">
+  <div class="hd"><h2>질문 1 · 간 수치 분포</h2><p>감마지티피, 결측 제외 994,187명</p></div>
+  <div class="body"><div class="photo" style="grid-template-columns:780px 1fr">
+    <div class="fig"><img src="img/q1_hist.png" alt="감마지티피 원본 히스토그램은 오른쪽 꼬리가 매우 길고 중앙값 22, 평균 35.4이며, log10 변환 후에는 종 모양에 가깝다"></div>
+    <div><p class="big">평균이<br>중앙값의 <b>1.6배</b></p><div class="rule"></div>
+      <div class="txt"><p>감마지티피 중앙값은 22인데 평균은 35.4입니다. 최댓값 9,999 같은 소수의 큰 값이 꼬리를 길게 끌어 왜도가 60이 넘습니다.</p><p>그래서 평균 대신 중앙값과 사분위수로 요약하고, 로그 변환으로 모양을 바꿔 봤습니다.</p></div></div>
+  </div></div>
+  <div class="pg">PAGE 06</div>
+  <aside class="notes">감마지티피는 중앙값이 22인데 평균은 35.4로, 극단값 때문에 평균이 위로 끌려갑니다. 최댓값은 9999까지 있지만 상위 1%도 216에 그칩니다. 왜도가 60이 넘어서 평균 대신 중앙값으로 요약하고, 분포를 대칭에 가깝게 바꾸는 재표현이 필요합니다.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="질문 1 · 로그 변환">
+  <div class="hd"><h2>질문 1 · 로그 변환</h2><p>세 가지 변환 중 로그가 가장 대칭</p></div>
+  <div class="body"><div class="album">
+    <div><div class="fig"><img src="img/q1_ladder.png" alt="변환별 왜도: 원본 60.07, 제곱근 3.93, 로그 1.01, 역수 1.63"></div><h3>변환의 사다리</h3><p>제곱근은 힘이 약하고, 역수는 작은 값이 뒤집혀 다시 치우칩니다. 로그의 왜도 1.01이 가장 작습니다</p></div>
+    <div><div class="fig"><img src="img/q1_qq_raw.png" alt="원본 감마지티피 정규 Q-Q plot, 위쪽에서 급하게 휨"></div><h3>원본 Q-Q plot</h3><p>위쪽에서 급하게 휘어 오른쪽 꼬리가 매우 깁니다 (5,000명 무작위 표본)</p></div>
+    <div><div class="fig"><img src="img/q1_qq_log.png" alt="log10 변환 후 정규 Q-Q plot, 가운데는 직선이고 위쪽 꼬리는 조금 휨"></div><h3>로그 변환 후 Q-Q plot</h3><p>가운데는 직선을 따르지만 위쪽 꼬리는 조금 남습니다. 사분위 비대칭비 2.14 → 1.36</p></div>
+  </div></div>
+  <div class="pg">PAGE 07</div>
+  <aside class="notes">제곱근, 로그, 역수 세 가지 변환을 비교했습니다. 제곱근은 힘이 약해 꼬리가 남고, 역수는 감마지티피가 아주 작은 사람들이 큰 값으로 뒤집혀 다시 치우칩니다. 왜도가 가장 작은 로그를 골랐습니다. 확률플롯으로 보면 로그 변환 후 가운데 대부분이 직선을 따르지만 위쪽 끝은 여전히 휘어 있어, 오른쪽 꼬리가 일부 남습니다. 사분위수 비율로도 확인했고 2.14에서 1.36으로 1에 가까워졌습니다.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="질문 2 · 집단 구성">
+  <div class="hd"><h2>질문 2 · 집단 구성</h2><p>결측 5,946명 제외, 994,054명 · 분모는 각 흡연 집단 인원</p></div>
+  <div class="body"><div class="photo" style="grid-template-columns:860px 1fr">
+    <div class="fig"><img src="img/q2_composition.png" alt="흡연 집단별 남성 비율: 비흡연 30%, 과거 흡연 90%, 현재 흡연 90%. 음주자 비율: 57%, 80%, 84%"></div>
+    <div><p class="big">흡연자는<br><b>구성부터</b> 다릅니다</p><div class="rule"></div>
+      <div class="txt"><p>현재 흡연자는 남성 90%, 음주자 84%입니다. 비흡연자는 남성 30%, 음주자 57%입니다.</p><p>감마지티피는 원래 남성과 음주자가 높아서, 그대로 비교하면 담배·성별·술의 영향이 섞입니다.</p></div></div>
+  </div></div>
+  <div class="pg">PAGE 08</div>
+  <aside class="notes">흡연자와 비흡연자를 바로 비교하기 전에 두 집단의 구성을 봤습니다. 현재 흡연자는 90%가 남성, 84%가 음주자입니다. 비흡연자는 남성 30%, 음주자 57%입니다. 감마지티피는 원래 남성과 음주자가 높아서, 그대로 비교하면 담배 때문인지 성별이나 술 때문인지 구분할 수 없습니다.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="질문 2 · 층화 비교">
+  <div class="hd"><h2>질문 2 · 층화 비교</h2><p>감마지티피 중앙값, 성별 × 음주 4개 층</p></div>
+  <div class="body"><div class="photo" style="grid-template-columns:860px 1fr">
+    <div class="fig"><img src="img/q2_strata.png" alt="중앙값 차이: 전체 15, 남·음주 11, 남·비음주 3, 여·음주 6, 여·비음주 2"></div>
+    <div><p class="big">차이 15가<br><b>2~11</b>로 줄어듭니다</p><div class="rule"></div>
+      <div class="txt"><p>전체로 보면 현재 흡연자의 중앙값은 34로 비흡연자 19보다 15 높습니다.</p><p>성별과 음주 여부가 같은 사람끼리 비교하면 차이는 2~11로 줄어듭니다. 가장 작은 층도 3,222명입니다.</p><p><a class="lnk" href="dashboard.html">대시보드에서 직접 확인 →</a></p></div></div>
+  </div></div>
+  <div class="pg">PAGE 09</div>
+  <aside class="notes">핵심 그림입니다. 전체로 보면 현재 흡연자의 감마지티피 중앙값은 34로 비흡연자 19보다 15 높습니다. 그런데 성별과 음주 여부가 같은 사람끼리 네 층으로 나눠 비교하면 차이가 2에서 11로 줄어듭니다. 전체 비교에는 흡연자 중에 남성과 음주자가 많다는 구성 차이가 크게 반영되어 있습니다. 대시보드에서 필터를 바꾸며 같은 결과를 확인할 수 있습니다.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="질문 2 · 구성 맞추기">
+  <div class="hd"><h2>질문 2 · 구성 맞추기</h2><p>정상치 초과 비율의 가중평균과 표준화</p></div>
+  <div class="body"><div class="photo" style="grid-template-columns:860px 1fr">
+    <div class="fig"><img src="img/q2_standardized.png" alt="정상치 초과 비율. 관측: 비흡연 11.60%, 과거 흡연 16.37%, 현재 흡연 23.75%. 전체 표본 구성으로 표준화: 11.90%, 15.52%, 21.87%"></div>
+    <div><p class="big" style="font-size:44px">차이 12.2%p가<br><b>10.0%p</b>로 줄어듭니다</p><div class="rule"></div>
+      <div class="txt"><p>전체 비율은 층별 비율을 층 비중으로 가중평균한 값입니다. 현재 흡연자는 비율이 높은 남·음주 층이 76.1%, 비흡연자는 20.8%입니다.</p><p>모든 집단에 전체 표본의 성별·음주 구성을 똑같이 적용하면 비흡연 11.9%, 현재 흡연 21.9%로 차이가 남습니다.</p><p><a class="lnk" href="dashboard.html#stdcard">기준 구성을 바꿔 보기 →</a></p></div></div>
+  </div></div>
+  <div class="pg">PAGE 10</div>
+  <aside class="notes">12차수에서 배운 가중평균과 표준화를 질문 2에도 적용했습니다. 중앙값은 층별 값을 가중평균해도 전체 중앙값이 되지 않아서, 정상치 초과 비율로 계산했습니다. 전체 비율은 층별 비율에 각 층의 비중을 곱해 더한 값인데, 실제로 이렇게 다시 계산하면 직접 센 23.75%와 정확히 같습니다. 현재 흡연자는 비율이 높은 남성·음주 층이 76%를 차지해서 전체 비율이 올라갑니다. 모든 집단에 전체 표본의 구성을 적용한 표준화 비율로 보면 차이는 12.2%p에서 10.0%p로 줄지만 남습니다. 줄어든 폭이 작은 이유는 정상치가 남녀 따로라 성별 차이가 이미 일부 걸러져 있기 때문입니다. 표준화도 구성을 맞춘 요약값일 뿐 원인 효과는 아닙니다.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="질문 2 · 해석">
+  <div class="hd"><h2>질문 2 · 해석</h2><p>줄었지만 사라지지 않았습니다</p></div>
+  <div class="body">
+    <div class="sec"><h3>심슨의 역설은 아닙니다</h3>
+      <p class="txt" style="margin:0 0 44px">네 층 모두 흡연자가 더 높아 방향이 뒤집히지 않았습니다. <b class="blue">성별·음주 구성 차이로 차이가 부풀려진 경우</b>이고, 연령대까지 나눠도 대부분의 칸에서 흡연자가 높습니다.</p></div>
+    <div class="sec"><h3>차이는 술 마시는 층에서 큽니다</h3>
+      <div class="boxes">
+        <div><h4>음주 층</h4><p>중앙값 차이 남 11 · 여 6<br>정상치 초과 비율 차이 12.8 · 14.1%p</p></div>
+        <div><h4>비음주 층</h4><p>중앙값 차이 남 3 · 여 2<br>정상치 초과 비율 차이 1.5 · 4.4%p</p></div>
+        <div><h4>담배 탓일까?</h4><p>한 시점 자료이고 음주량이 없습니다. 음주도 흡연과 함께 생기는 습관이라 혼재변수로 확정하지 않습니다</p></div>
+      </div></div>
+  </div>
+  <div class="pg">PAGE 11</div>
+  <aside class="notes">세 가지로 해석합니다. 첫째, 방향이 뒤집히지 않았으므로 심슨의 역설이 아니라 성별·음주 구성 차이로 차이가 부풀려진 경우입니다. 둘째, 차이는 술을 마시는 층에서 큽니다. 중앙값으로도, 정상치(남 63, 여 35 IU/L)를 넘는 비율로도 같은 경향입니다. 셋째, 원인으로는 말할 수 없습니다. 음주량이 없어서, 같은 음주 층에서도 흡연자가 술을 더 마셨을 수 있습니다. 또 성별은 흡연보다 먼저 정해지지만 음주는 흡연과 함께 생기는 습관이라, 음주는 혼재변수로 확정하지 않고 함께 볼 조건으로 다뤘습니다.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="질문 3 · 시도별 흡연율">
+  <div class="hd"><h2>질문 3 · 시도별 흡연율</h2><p>현재 흡연자 ÷ 흡연 응답자</p></div>
+  <div class="body"><div class="photo" style="grid-template-columns:930px 1fr">
+    <div class="fig"><img src="img/q3_rates.png" alt="17개 시도의 관측 흡연율과 성별·연령 표준화율. 관측률은 충남 21.92%가 최고, 서울 15.48%가 최저"></div>
+    <div><p class="big" style="font-size:46px">충남 <b>21.92%</b><br>서울 15.48%</p><div class="rule"></div>
+      <div class="txt"><p>성별·연령 구성을 전국 기준으로 맞춘 표준화율로 보면 순위가 바뀝니다.</p><p>울산은 3위에서 12위로 내려가고, 최고는 충북 21.28%, 최저는 세종 14.45%가 됩니다.</p></div></div>
+  </div></div>
+  <div class="pg">PAGE 12</div>
+  <aside class="notes">흡연율은 각 시도에서 흡연 여부에 답한 사람 중 현재 흡연자의 비율입니다. 전국은 999,911명 중 186,491명, 18.65%입니다. 관측률은 충남이 가장 높고 서울이 가장 낮습니다. 지역마다 남성과 젊은 층 비중이 달라서, 전국 표본의 성별·연령 구성을 모든 지역에 똑같이 적용한 표준화율도 계산했습니다. 그러면 울산이 3위에서 12위로 내려가는 등 순위가 바뀝니다.</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="질문 3 · 층화 비교">
+  <div class="hd"><h2>질문 3 · 층화 비교</h2><p>성별 × 연령대 28개 집단</p></div>
+  <div class="body"><div class="album">
+    <div><div class="fig"><img src="img/q3_pair.png" alt="충남과 서울의 성별·연령대별 흡연율 차이, 대부분 충남이 높고 20~40대 남성에서 차이가 큼"></div><h3>충남과 서울, 집단별로</h3><p>28개 집단 중 24개에서 충남이 더 높고, 20~40대 남성에서 차이가 큽니다</p></div>
+    <div><div class="fig"><img src="img/q3_composition.png" alt="시도별 남성 수검자 비중과 60세 이상 비중, 충남 남성 56.0%, 서울 47.7%"></div><h3>두 지역의 구성 차이</h3><p>충남은 남성 56.0%, 서울은 47.7%입니다. 구성을 맞추면 격차는 6.44 → 4.14%p</p></div>
+    <div><div class="fig"><img src="img/q3_pairs.png" alt="136개 지역 쌍 중 111쌍은 15개 이상 집단에서 순서 유지, 28개 모두 유지는 2쌍"></div><h3>17개 시도 136쌍으로</h3><p>111쌍은 과반 집단에서 순서가 유지되지만, 모든 집단에서 유지된 쌍은 2쌍뿐입니다</p></div>
+  </div></div>
+  <div class="pg">PAGE 13</div>
+  <aside class="notes">충남과 서울을 성별·연령대가 같은 28개 집단으로 나눠 비교했습니다. 24개 집단에서 충남이 높았고, 특히 20~40대 남성에서 차이가 컸습니다. 충남은 남성 수검자 비중이 서울보다 높아서, 구성을 전국 기준으로 맞추면 격차는 6.44%p에서 4.14%p로 줄지만 남습니다. 17개 시도를 두 곳씩 짝지은 136쌍으로 넓히면 111쌍은 과반 집단에서 순서가 유지되지만, 모든 집단에서 유지된 쌍은 2쌍뿐이라 예외도 많습니다.</aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="검증">
+  <div class="hd"><h2>검증</h2><p>실행 전에 예상값을 먼저 적고 결과와 비교했습니다</p></div>
+  <div class="body"><table>
+    <thead><tr><th>방법</th><th>질문 1 · 분포와 변환</th><th>질문 2 · 흡연과 간 수치</th><th>질문 3 · 시도별 흡연율</th></tr></thead>
+    <tbody>
+      <tr><th>손계산 대조</th><td>5명의 log10 평균을 손으로 계산 → 기하평균 22.47 일치</td><td>7명을 손으로 정렬 → 중앙값 34 일치</td><td>울산 85세+ 남성 25명 직접 세기 → 2÷25 = 8.00% 일치</td></tr>
+      <tr><th>다른 계산 경로</th><td>왜도 대신 사분위수 비율로 대칭 재확인 (2.14 → 1.36)</td><td>원자료 코드로 재계산 → 12개 중앙값 모두 일치</td><td>SQL로 처음부터 재집계 → 476칸 분자·분모 일치</td></tr>
+      <tr><th>시험 입력</th><td>결측·극단값 넣은 8행 → 예상값과 일치</td><td>결측·9999·1명 집단 넣은 8행 → 예상값과 일치</td><td>결측·빈 칸 넣은 9행 → 빈 칸은 산출 불가 처리</td></tr>
+    </tbody></table></div>
+  <div class="pg">PAGE 14</div>
+  <aside class="notes">질문마다 손계산, 다른 계산 경로, 시험 입력 세 가지로 주요 결과를 확인했습니다. 실행 전에 예상값을 먼저 적고 결과와 비교했습니다. 불일치는 검증 로그에 수정 내용과 함께 남겼습니다. 대시보드 수치도 노트북과 따로 계산한 값으로 대조했습니다.</aside>
+</section>
+
+<!-- 14 -->
+<section class="slide list" data-title="결론">
+  <div class="hd"><h2>결론</h2><p>층화하면 줄지만, 사라지지는 않습니다</p></div>
+  <div class="body">
+    <p class="lead">세 질문 모두 겉으로 보이는 차이의 일부는 구성 차이였습니다. 다만 한 시점 자료이고 흡연·음주는 본인 응답이라, 관계는 말할 수 있어도 원인은 말할 수 없습니다.</p>
+    <div class="item"><b>✓ 질문 1</b>간 수치는 오른쪽으로 크게 치우침(왜도 60) → 로그 변환이 가장 대칭에 가까움(1.01)</div>
+    <div class="item"><b>✓ 질문 2</b>차이 15는 층화하면 2~11, 표준화 비율로는 10.0%p로 줄지만 남고 음주 층에서 큼</div>
+    <div class="item"><b>✓ 질문 3</b>충남·서울 격차 6.44%p → 구성을 맞추면 4.14%p, 지역 순서는 대체로 유지되나 예외 많음</div>
+  </div>
+  <div class="pg">PAGE 15</div>
+  <aside class="notes">세 질문의 답을 정리합니다. 공통된 교훈은 겉으로 보이는 차이를 그대로 믿지 않고, 구성이 같은 사람끼리 나눠 다시 봐야 한다는 점입니다. 세 질문 모두 층화하면 차이가 줄었지만 사라지지는 않았습니다. 한계로는 한 시점 자료라는 점, 흡연·음주가 본인 응답이라는 점, 음주량이 없다는 점, 체중·약·간 질환 같은 다른 혼재변수는 다루지 않았다는 점이 있습니다.</aside>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="재현 방법">
+  <div class="hd"><h2>재현 방법</h2><p>github.com/wjaioajqdo12-coder/eda-team8-smoking</p></div>
+  <div class="body"><div class="tl">
+    <div class="axis"></div>
+    <div class="st" style="left:0;top:40px"><h4>GitHub<br>저장소 열기</h4><p>노트북 4개: 00 정리, 01~03 질문</p><div class="no" style="top:230px;background:var(--blue)">01</div></div>
+    <div class="st" style="left:355px;top:270px"><div class="no" style="top:0;background:#8E8E8E">02</div><div style="height:100px"></div><h4>Colab에서<br>노트북 열기</h4><p>00부터 순서대로 엽니다</p></div>
+    <div class="st" style="left:710px;top:40px"><h4>모두<br>실행</h4><p>원본 zip은 Releases에서 자동으로 내려받습니다</p><div class="no" style="top:230px;background:var(--blue)">03</div></div>
+    <div class="st" style="left:1065px;top:270px"><div class="no" style="top:0;background:#8E8E8E">04</div><div style="height:100px"></div><h4>같은 결과<br>확인</h4><p>그림과 수치가 발표 자료·<a class="lnk" href="dashboard.html">대시보드</a>와 같습니다</p></div>
+  </div></div>
+  <div class="pg">PAGE 16</div>
+  <aside class="notes">모든 분석은 GitHub의 노트북 네 개로 재현할 수 있습니다. Colab에서 열고 모두 실행을 누르면 원본 자료를 Releases에서 자동으로 내려받아 같은 결과가 나옵니다. 원출처는 국민건강보험공단, 공공데이터포털이고 이용허락범위 제한이 없습니다.</aside>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="AI 활용">
+  <div class="hd"><h2>AI 활용</h2><p>모든 출력은 직접 확인한 뒤 사용했습니다</p></div>
+  <div class="body"><div class="split">
+    <div><div style="width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;font-size:48px;line-height:76px;text-align:center;font-family:Georgia,serif;margin-bottom:24px">“</div><p class="big" style="font-weight:500">AI 답은<br><b>확인한 뒤에만</b><br>결론에</p></div>
+    <div class="vl"></div>
+    <div class="txt">
+      <p>주제 검토, 정리·분석 코드, 해석 초안에 AI를 썼습니다. 출력은 원자료로 다시 계산하거나 손으로 확인한 뒤에만 결론에 넣었습니다.</p>
+      <p style="margin-top:28px"><b style="color:var(--ink)">고친 예 1</b>&nbsp; 9999를 결측 표시로 본 예상 → 13명 모두 다른 간 수치도 높아 실제 값으로 판단</p>
+      <p><b style="color:var(--ink)">고친 예 2</b>&nbsp; 해석 초안의 층별 차이 수치 오류 → 원자료로 다시 계산해 수정</p>
+      <p><b style="color:var(--ink)">고친 예 3</b>&nbsp; 역수 변환 방향 설명, 결과를 보고 정한 검증 기준 → 수정</p>
+      <p style="margin-top:28px">주요 프롬프트·응답·수정 이유는 각 노트북 부록에 있습니다.</p>
+    </div>
+  </div></div>
+  <div class="pg">PAGE 17</div>
+  <aside class="notes">AI는 주제 검토, 코드, 해석 초안에 썼고, 출력은 직접 확인한 뒤에만 결론에 썼습니다. 9999 판단, 해석 수치 오류, 역수 변환 설명, 검증 기준처럼 AI 답을 고친 사례는 각 노트북 부록에 있습니다.</aside>
+</section>
+
+<!-- 17 -->
+<section class="slide end" data-title="Q&A">
+  <h1>감사합니다<br><b>Q&amp;A</b></h1>
+  <div class="s2">자료탐색방법론 8조 · 흡연자의 간 수치가 높은 건 담배 탓일까, 술 탓일까?</div>
+  <div class="meta"><div><span>소속</span><span>경기대 응용통계학 · 8조</span></div><div><span>팀원</span><span>이동규 · 이하늘 · 정형기</span></div></div>
+  <div class="date">2026. 12. 14.</div>
+  <aside class="notes">질의응답에서 각 질문의 검증 방법은 그 질문을 분석한 사람이 설명하면 좋습니다.</aside>
+</section>
+
+</div>
+
+<div id="bar" role="toolbar" aria-label="발표 조작">
+  <button id="prev" aria-label="이전">◀</button><span id="cnt">1 / 17</span><button id="next" aria-label="다음">▶</button>
+  <button id="tocb">목차 (T)</button><button id="nb">노트 (N)</button><button id="pdf">PDF</button><button id="fs">전체화면 (F)</button>
+</div>
+<div id="toc" role="dialog" aria-label="슬라이드 목차"><div><h3>슬라이드 목차</h3><ol id="tocl"></ol><p>← → 또는 Space로 넘기기 · T 목차 · N 발표자 노트 · F 전체화면 · PDF는 인쇄 창에서 "PDF로 저장"</p></div></div>
+<div id="np"></div>
+
+<script>
+const slides = [...document.querySelectorAll(".slide")];
+const N = slides.length;
+let cur = 0;
+function fit(){
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  slides.forEach(el => el.style.transform = `scale(${s})`);
+}
+function show(i){
+  cur = Math.max(0, Math.min(N - 1, i));
+  slides.forEach((el, k) => el.classList.toggle("on", k === cur));
+  document.getElementById("cnt").textContent = `${cur + 1} / ${N}`;
+  const n = slides[cur].querySelector(".notes");
+  document.getElementById("np").textContent = n ? n.textContent : "";
+  document.querySelectorAll("#tocl li").forEach((li, k) => li.classList.toggle("cur", k === cur));
+  history.replaceState(null, "", "#" + (cur + 1));
+}
+const tocl = document.getElementById("tocl");
+slides.forEach((el, k) => { const li = document.createElement("li"); li.textContent = el.dataset.title; li.onclick = () => { show(k); toggleToc(false); }; tocl.appendChild(li); });
+function toggleToc(v){ document.getElementById("toc").classList.toggle("on", v); }
+document.getElementById("toc").addEventListener("click", e => { if (e.target.id === "toc") toggleToc(false); });
+document.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => show(+el.dataset.go - 1)));
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.getElementById("tocb").onclick = () => toggleToc(!document.getElementById("toc").classList.contains("on"));
+document.getElementById("nb").onclick = () => document.getElementById("np").classList.toggle("on");
+document.getElementById("pdf").onclick = () => window.print();
+function fsToggle(){ if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+document.getElementById("fs").onclick = fsToggle;
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  const k = e.key;
+  if (["ArrowRight","PageDown"," ","Enter"].includes(k)) { e.preventDefault(); show(cur + 1); }
+  else if (["ArrowLeft","PageUp","Backspace"].includes(k)) { e.preventDefault(); show(cur - 1); }
+  else if (k === "Home") show(0);
+  else if (k === "End") show(N - 1);
+  else if (k === "t" || k === "T") toggleToc(!document.getElementById("toc").classList.contains("on"));
+  else if (k === "n" || k === "N") document.getElementById("np").classList.toggle("on");
+  else if (k === "f" || k === "F") fsToggle();
+  else if (k === "Escape") toggleToc(false);
+});
+let tx = null;
+addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+addEventListener("touchend", e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); tx = null; });
+addEventListener("resize", fit);
+fit();
+show(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+</script>
+</body>
+</html>
