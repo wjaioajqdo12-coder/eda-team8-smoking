@@ -189,7 +189,7 @@
 <section class="slide" data-title="질문 1 · 간 수치 분포">
   <div class="hd"><h2>질문 1 · 간 수치 분포</h2><p>감마지티피, 결측 제외 994,187명</p></div>
   <div class="body"><div class="photo" style="grid-template-columns:780px 1fr">
-    <div class="fig"><img src="img/q1_hist.png" alt="감마지티피 원본 히스토그램은 오른쪽 꼬리가 매우 길고 중앙값 22, 평균 35.4이며, log10 변환 후에는 종 모양에 가깝다"></div>
+    <div class="fig"><img src="q1_hist.png" alt="감마지티피 원본 히스토그램은 오른쪽 꼬리가 매우 길고 중앙값 22, 평균 35.4이며, log10 변환 후에는 종 모양에 가깝다"></div>
     <div><p class="big">평균이<br>중앙값의 <b>1.6배</b></p><div class="rule"></div>
       <div class="txt"><p>감마지티피 중앙값은 22인데 평균은 35.4입니다. 최댓값 9,999 같은 소수의 큰 값이 꼬리를 길게 끌어 왜도가 60이 넘습니다.</p><p>그래서 평균 대신 중앙값과 사분위수로 요약하고, 로그 변환으로 모양을 바꿔 봤습니다.</p></div></div>
   </div></div>
@@ -201,9 +201,9 @@
 <section class="slide" data-title="질문 1 · 로그 변환">
   <div class="hd"><h2>질문 1 · 로그 변환</h2><p>세 가지 변환 중 로그가 가장 대칭</p></div>
   <div class="body"><div class="album">
-    <div><div class="fig"><img src="img/q1_ladder.png" alt="변환별 왜도: 원본 60.07, 제곱근 3.93, 로그 1.01, 역수 1.63"></div><h3>변환의 사다리</h3><p>제곱근은 힘이 약하고, 역수는 작은 값이 뒤집혀 다시 치우칩니다. 로그의 왜도 1.01이 가장 작습니다</p></div>
-    <div><div class="fig"><img src="img/q1_qq_raw.png" alt="원본 감마지티피 정규 Q-Q plot, 위쪽에서 급하게 휨"></div><h3>원본 Q-Q plot</h3><p>위쪽에서 급하게 휘어 오른쪽 꼬리가 매우 깁니다 (5,000명 무작위 표본)</p></div>
-    <div><div class="fig"><img src="img/q1_qq_log.png" alt="log10 변환 후 정규 Q-Q plot, 가운데는 직선이고 위쪽 꼬리는 조금 휨"></div><h3>로그 변환 후 Q-Q plot</h3><p>가운데는 직선을 따르지만 위쪽 꼬리는 조금 남습니다. 사분위 비대칭비 2.14 → 1.36</p></div>
+    <div><div class="fig"><img src="q1_ladder.png" alt="변환별 왜도: 원본 60.07, 제곱근 3.93, 로그 1.01, 역수 1.63"></div><h3>변환의 사다리</h3><p>제곱근은 힘이 약하고, 역수는 작은 값이 뒤집혀 다시 치우칩니다. 로그의 왜도 1.01이 가장 작습니다</p></div>
+    <div><div class="fig"><img src="q1_qq_raw.png" alt="원본 감마지티피 정규 Q-Q plot, 위쪽에서 급하게 휨"></div><h3>원본 Q-Q plot</h3><p>위쪽에서 급하게 휘어 오른쪽 꼬리가 매우 깁니다 (5,000명 무작위 표본)</p></div>
+    <div><div class="fig"><img src="q1_qq_log.png" alt="log10 변환 후 정규 Q-Q plot, 가운데는 직선이고 위쪽 꼬리는 조금 휨"></div><h3>로그 변환 후 Q-Q plot</h3><p>가운데는 직선을 따르지만 위쪽 꼬리는 조금 남습니다. 사분위 비대칭비 2.14 → 1.36</p></div>
   </div></div>
   <div class="pg">PAGE 07</div>
   <aside class="notes">제곱근, 로그, 역수 세 가지 변환을 비교했습니다. 제곱근은 힘이 약해 꼬리가 남고, 역수는 감마지티피가 아주 작은 사람들이 큰 값으로 뒤집혀 다시 치우칩니다. 왜도가 가장 작은 로그를 골랐습니다. 확률플롯으로 보면 로그 변환 후 가운데 대부분이 직선을 따르지만 위쪽 끝은 여전히 휘어 있어, 오른쪽 꼬리가 일부 남습니다. 사분위수 비율로도 확인했고 2.14에서 1.36으로 1에 가까워졌습니다.</aside>
@@ -213,7 +213,7 @@
 <section class="slide" data-title="질문 2 · 집단 구성">
   <div class="hd"><h2>질문 2 · 집단 구성</h2><p>결측 5,946명 제외, 994,054명 · 분모는 각 흡연 집단 인원</p></div>
   <div class="body"><div class="photo" style="grid-template-columns:860px 1fr">
-    <div class="fig"><img src="img/q2_composition.png" alt="흡연 집단별 남성 비율: 비흡연 30%, 과거 흡연 90%, 현재 흡연 90%. 음주자 비율: 57%, 80%, 84%"></div>
+    <div class="fig"><img src="q2_composition.png" alt="흡연 집단별 남성 비율: 비흡연 30%, 과거 흡연 90%, 현재 흡연 90%. 음주자 비율: 57%, 80%, 84%"></div>
     <div><p class="big">흡연자는<br><b>구성부터</b> 다릅니다</p><div class="rule"></div>
       <div class="txt"><p>현재 흡연자는 남성 90%, 음주자 84%입니다. 비흡연자는 남성 30%, 음주자 57%입니다.</p><p>감마지티피는 원래 남성과 음주자가 높아서, 그대로 비교하면 담배·성별·술의 영향이 섞입니다.</p></div></div>
   </div></div>
@@ -225,7 +225,7 @@
 <section class="slide" data-title="질문 2 · 층화 비교">
   <div class="hd"><h2>질문 2 · 층화 비교</h2><p>감마지티피 중앙값, 성별 × 음주 4개 층</p></div>
   <div class="body"><div class="photo" style="grid-template-columns:860px 1fr">
-    <div class="fig"><img src="img/q2_strata.png" alt="중앙값 차이: 전체 15, 남·음주 11, 남·비음주 3, 여·음주 6, 여·비음주 2"></div>
+    <div class="fig"><img src="q2_strata.png" alt="중앙값 차이: 전체 15, 남·음주 11, 남·비음주 3, 여·음주 6, 여·비음주 2"></div>
     <div><p class="big">차이 15가<br><b>2~11</b>로 줄어듭니다</p><div class="rule"></div>
       <div class="txt"><p>전체로 보면 현재 흡연자의 중앙값은 34로 비흡연자 19보다 15 높습니다.</p><p>성별과 음주 여부가 같은 사람끼리 비교하면 차이는 2~11로 줄어듭니다. 가장 작은 층도 3,222명입니다.</p><p><a class="lnk" href="dashboard.html">대시보드에서 직접 확인 →</a></p></div></div>
   </div></div>
@@ -237,7 +237,7 @@
 <section class="slide" data-title="질문 2 · 구성 맞추기">
   <div class="hd"><h2>질문 2 · 구성 맞추기</h2><p>정상치 초과 비율의 가중평균과 표준화</p></div>
   <div class="body"><div class="photo" style="grid-template-columns:860px 1fr">
-    <div class="fig"><img src="img/q2_standardized.png" alt="정상치 초과 비율. 관측: 비흡연 11.60%, 과거 흡연 16.37%, 현재 흡연 23.75%. 전체 표본 구성으로 표준화: 11.90%, 15.52%, 21.87%"></div>
+    <div class="fig"><img src="q2_standardized.png" alt="정상치 초과 비율. 관측: 비흡연 11.60%, 과거 흡연 16.37%, 현재 흡연 23.75%. 전체 표본 구성으로 표준화: 11.90%, 15.52%, 21.87%"></div>
     <div><p class="big" style="font-size:44px">차이 12.2%p가<br><b>10.0%p</b>로 줄어듭니다</p><div class="rule"></div>
       <div class="txt"><p>전체 비율은 층별 비율을 층 비중으로 가중평균한 값입니다. 현재 흡연자는 비율이 높은 남·음주 층이 76.1%, 비흡연자는 20.8%입니다.</p><p>모든 집단에 전체 표본의 성별·음주 구성을 똑같이 적용하면 비흡연 11.9%, 현재 흡연 21.9%로 차이가 남습니다.</p><p><a class="lnk" href="dashboard.html#stdcard">기준 구성을 바꿔 보기 →</a></p></div></div>
   </div></div>
@@ -266,7 +266,7 @@
 <section class="slide" data-title="질문 3 · 시도별 흡연율">
   <div class="hd"><h2>질문 3 · 시도별 흡연율</h2><p>현재 흡연자 ÷ 흡연 응답자</p></div>
   <div class="body"><div class="photo" style="grid-template-columns:930px 1fr">
-    <div class="fig"><img src="img/q3_rates.png" alt="17개 시도의 관측 흡연율과 성별·연령 표준화율. 관측률은 충남 21.92%가 최고, 서울 15.48%가 최저"></div>
+    <div class="fig"><img src="q3_rates.png" alt="17개 시도의 관측 흡연율과 성별·연령 표준화율. 관측률은 충남 21.92%가 최고, 서울 15.48%가 최저"></div>
     <div><p class="big" style="font-size:46px">충남 <b>21.92%</b><br>서울 15.48%</p><div class="rule"></div>
       <div class="txt"><p>성별·연령 구성을 전국 기준으로 맞춘 표준화율로 보면 순위가 바뀝니다.</p><p>울산은 3위에서 12위로 내려가고, 최고는 충북 21.28%, 최저는 세종 14.45%가 됩니다.</p></div></div>
   </div></div>
@@ -278,9 +278,9 @@
 <section class="slide" data-title="질문 3 · 층화 비교">
   <div class="hd"><h2>질문 3 · 층화 비교</h2><p>성별 × 연령대 28개 집단</p></div>
   <div class="body"><div class="album">
-    <div><div class="fig"><img src="img/q3_pair.png" alt="충남과 서울의 성별·연령대별 흡연율 차이, 대부분 충남이 높고 20~40대 남성에서 차이가 큼"></div><h3>충남과 서울, 집단별로</h3><p>28개 집단 중 24개에서 충남이 더 높고, 20~40대 남성에서 차이가 큽니다</p></div>
-    <div><div class="fig"><img src="img/q3_composition.png" alt="시도별 남성 수검자 비중과 60세 이상 비중, 충남 남성 56.0%, 서울 47.7%"></div><h3>두 지역의 구성 차이</h3><p>충남은 남성 56.0%, 서울은 47.7%입니다. 구성을 맞추면 격차는 6.44 → 4.14%p</p></div>
-    <div><div class="fig"><img src="img/q3_pairs.png" alt="136개 지역 쌍 중 111쌍은 15개 이상 집단에서 순서 유지, 28개 모두 유지는 2쌍"></div><h3>17개 시도 136쌍으로</h3><p>111쌍은 과반 집단에서 순서가 유지되지만, 모든 집단에서 유지된 쌍은 2쌍뿐입니다</p></div>
+    <div><div class="fig"><img src="q3_pair.png" alt="충남과 서울의 성별·연령대별 흡연율 차이, 대부분 충남이 높고 20~40대 남성에서 차이가 큼"></div><h3>충남과 서울, 집단별로</h3><p>28개 집단 중 24개에서 충남이 더 높고, 20~40대 남성에서 차이가 큽니다</p></div>
+    <div><div class="fig"><img src="q3_composition.png" alt="시도별 남성 수검자 비중과 60세 이상 비중, 충남 남성 56.0%, 서울 47.7%"></div><h3>두 지역의 구성 차이</h3><p>충남은 남성 56.0%, 서울은 47.7%입니다. 구성을 맞추면 격차는 6.44 → 4.14%p</p></div>
+    <div><div class="fig"><img src="q3_pairs.png" alt="136개 지역 쌍 중 111쌍은 15개 이상 집단에서 순서 유지, 28개 모두 유지는 2쌍"></div><h3>17개 시도 136쌍으로</h3><p>111쌍은 과반 집단에서 순서가 유지되지만, 모든 집단에서 유지된 쌍은 2쌍뿐입니다</p></div>
   </div></div>
   <div class="pg">PAGE 13</div>
   <aside class="notes">충남과 서울을 성별·연령대가 같은 28개 집단으로 나눠 비교했습니다. 24개 집단에서 충남이 높았고, 특히 20~40대 남성에서 차이가 컸습니다. 충남은 남성 수검자 비중이 서울보다 높아서, 구성을 전국 기준으로 맞추면 격차는 6.44%p에서 4.14%p로 줄지만 남습니다. 17개 시도를 두 곳씩 짝지은 136쌍으로 넓히면 111쌍은 과반 집단에서 순서가 유지되지만, 모든 집단에서 유지된 쌍은 2쌍뿐이라 예외도 많습니다.</aside>

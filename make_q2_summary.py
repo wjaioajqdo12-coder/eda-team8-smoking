@@ -1,5 +1,5 @@
 # 대시보드 집계표 만들기: 저장소 맨 위 폴더에서 실행 (Releases의 hc2023.zip을 같은 폴더에 받아 두기)
-# 결과: data/q2_summary.csv, data/q2_summary.json (dashboard.html 안에도 같은 값이 들어 있음)
+# 결과: q2_summary.csv, q2_summary.json (dashboard.html 안에도 같은 값이 들어 있음)
 import zipfile, json, numpy as np, pandas as pd
 with zipfile.ZipFile('hc2023.zip') as zf:
     m=[x for x in zf.namelist() if x.lower().endswith('.csv')][0]
@@ -27,6 +27,6 @@ for sx in ['전체','남','여']:
                    abn=int(t['이상'].sum()),male=int((t['성별']=='남').sum()),drk=int((t['음주']=='음주').sum()))
         else: r.update(med=None,q1=None,q3=None,abn=0,male=0,drk=0)
         rows.append(r)
-out=pd.DataFrame(rows); out.to_csv('data/q2_summary.csv',index=False,encoding='utf-8-sig')
-json.dump({'ages':list(AGE.values()),'rows':rows},open('data/q2_summary.json','w'),ensure_ascii=False)
+out=pd.DataFrame(rows); out.to_csv('q2_summary.csv',index=False,encoding='utf-8-sig')
+json.dump({'ages':list(AGE.values()),'rows':rows},open('q2_summary.json','w'),ensure_ascii=False)
 print(len(rows)); print(out[(out.age=='전체')].to_string())
