@@ -6,6 +6,7 @@
 <title>흡연자의 간 수치가 높은 건 담배 탓일까, 술 탓일까? · 자료탐색방법론 8조</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
+  body{word-break:keep-all;overflow-wrap:break-word}
   :root{--ink:#222;--ink2:#555B68;--ink3:#8A90A0;--line:#DADDE6;--bg:#F5F5F5;--card:#fff;--blue:#3A59D1;--tint:#E9EDFB;--red:#D1493A}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#1c1f26;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink)}
@@ -164,12 +165,12 @@
 <section class="slide" data-title="질문과 자료">
   <div class="hd"><h2>질문과 자료</h2><p>국민건강보험공단 건강검진정보 2023년 · 무작위 100만 명</p></div>
   <div class="body"><div class="cards">
-    <div><div class="lab">질문 1</div><h3>간 수치는<br>어떻게 분포할까?</h3><p>감마지티피·AST·ALT의 모양을 5수요약과 왜도로 보고, 로그 변환으로 얼마나 대칭이 되는지 확인합니다</p><p>분석 이동규</p></div>
-    <div><div class="lab">질문 2</div><h3>흡연자 간 수치<br>정말 더 높을까?</h3><p>흡연 상태별 감마지티피를 비교하고, 성별과 음주 여부가 같은 사람끼리 나눠 다시 봅니다</p><p>분석 정형기</p></div>
-    <div><div class="lab">질문 3</div><h3>지역 흡연율 차이<br>진짜일까?</h3><p>17개 시도의 현재 흡연율을 비교하고, 성별·연령대 구성을 맞춰도 순서가 유지되는지 봅니다</p><p>분석 이하늘</p></div>
+    <div><div class="lab">질문 1</div><h3>간 수치는<br>어떻게 분포할까?</h3><p>5수요약·왜도로 간 수치의 모양을 보고, 로그 변환으로 얼마나 대칭이 되는지 확인합니다</p><p><b class="blue">왜?</b> 분포가 한쪽으로 치우쳐서</p><p>분석 이동규</p></div>
+    <div><div class="lab">질문 2</div><h3>흡연자 간 수치<br>정말 더 높을까?</h3><p>흡연 상태별 감마지티피를 비교하고, 성별·음주가 같은 사람끼리 나눠 다시 봅니다</p><p><b class="blue">왜?</b> 흡연자 구성이 달라서</p><p>분석 정형기</p></div>
+    <div><div class="lab">질문 3</div><h3>지역 흡연율 차이<br>진짜일까?</h3><p>17개 시도의 현재 흡연율을 비교하고, 성별·연령 구성을 맞춰도 순서가 유지되는지 봅니다</p><p><b class="blue">왜?</b> 지역마다 구성이 달라서</p><p>분석 이하늘</p></div>
   </div></div>
   <div class="pg">PAGE 04</div>
-  <aside class="notes">자료는 국민건강보험공단이 공개한 2023년 건강검진 표본 100만 명입니다. 한 행이 검진받은 사람 한 명입니다. 질문은 세 개입니다. 간 수치의 분포와 로그 변환, 흡연과 간 수치를 성별·음주로 나눈 비교, 시도별 흡연율을 성별·연령대로 나눈 비교입니다.</aside>
+  <aside class="notes">자료는 국민건강보험공단이 공개한 2023년 건강검진 표본 100만 명입니다. 한 행이 검진받은 사람 한 명입니다. 질문은 세 개입니다. 간 수치의 분포와 로그 변환, 흡연과 간 수치를 성별·음주로 나눈 비교, 시도별 흡연율을 성별·연령대로 나눈 비교입니다. 세 질문 모두 겉으로 보이는 차이를 그대로 믿어도 되는지 확인한다는 공통점이 있습니다. 질문 1은 치우친 분포 때문에, 질문 2와 3은 집단 구성 차이 때문에 단순 비교가 틀릴 수 있어서 골랐습니다.</aside>
 </section>
 
 <!-- 5 -->
@@ -201,7 +202,7 @@
 <section class="slide" data-title="질문 1 · 로그 변환">
   <div class="hd"><h2>질문 1 · 로그 변환</h2><p>세 가지 변환 중 로그가 가장 대칭</p></div>
   <div class="body"><div class="album">
-    <div><div class="fig"><img src="img/q1_ladder.png" alt="변환별 왜도: 원본 60.07, 제곱근 3.93, 로그 1.01, 역수 1.63"></div><h3>변환의 사다리</h3><p>제곱근은 힘이 약하고, 역수는 작은 값이 뒤집혀 다시 치우칩니다. 로그의 왜도 1.01이 가장 작습니다</p></div>
+    <div><div class="fig"><img src="img/q1_ladder.png" alt="변환별 왜도: 원본 60.07, 제곱근 3.93, 로그 1.01, 역수 1.63"></div><h3>변환의 사다리</h3><p>로그의 왜도가 1.01로 가장 작습니다<br>제곱근은 약하고, 역수는 다시 치우칩니다</p></div>
     <div><div class="fig"><img src="img/q1_qq_raw.png" alt="원본 감마지티피 정규 Q-Q plot, 위쪽에서 급하게 휨"></div><h3>원본 Q-Q plot</h3><p>위쪽에서 급하게 휘어 오른쪽 꼬리가 매우 깁니다 (5,000명 무작위 표본)</p></div>
     <div><div class="fig"><img src="img/q1_qq_log.png" alt="log10 변환 후 정규 Q-Q plot, 가운데는 직선이고 위쪽 꼬리는 조금 휨"></div><h3>로그 변환 후 Q-Q plot</h3><p>가운데는 직선을 따르지만 위쪽 꼬리는 조금 남습니다. 사분위 비대칭비 2.14 → 1.36</p></div>
   </div></div>
@@ -213,9 +214,9 @@
 <section class="slide" data-title="질문 2 · 집단 구성">
   <div class="hd"><h2>질문 2 · 집단 구성</h2><p>결측 5,946명 제외, 994,054명 · 분모는 각 흡연 집단 인원</p></div>
   <div class="body"><div class="photo" style="grid-template-columns:860px 1fr">
-    <div class="fig"><img src="img/q2_composition.png" alt="흡연 집단별 남성 비율: 비흡연 30%, 과거 흡연 90%, 현재 흡연 90%. 음주자 비율: 57%, 80%, 84%"></div>
+    <div class="fig"><img src="img/q2_composition.png" alt="흡연 집단별 남성 비율: 비흡연 30.1%, 과거 흡연 90.5%, 현재 흡연 89.7%. 음주자 비율: 57.4%, 79.9%, 84.2%"></div>
     <div><p class="big">흡연자는<br><b>구성부터</b> 다릅니다</p><div class="rule"></div>
-      <div class="txt"><p>현재 흡연자는 남성 90%, 음주자 84%입니다. 비흡연자는 남성 30%, 음주자 57%입니다.</p><p>감마지티피는 원래 남성과 음주자가 높아서, 그대로 비교하면 담배·성별·술의 영향이 섞입니다.</p></div></div>
+      <div class="txt"><p>현재 흡연자는 남성 89.7%, 음주자 84.2%입니다. 비흡연자는 남성 30.1%, 음주자 57.4%입니다.</p><p>감마지티피는 원래 남성과 음주자가 높아서, 그대로 비교하면 담배·성별·술의 영향이 섞입니다.</p></div></div>
   </div></div>
   <div class="pg">PAGE 08</div>
   <aside class="notes">흡연자와 비흡연자를 바로 비교하기 전에 두 집단의 구성을 봤습니다. 현재 흡연자는 90%가 남성, 84%가 음주자입니다. 비흡연자는 남성 30%, 음주자 57%입니다. 감마지티피는 원래 남성과 음주자가 높아서, 그대로 비교하면 담배 때문인지 성별이나 술 때문인지 구분할 수 없습니다.</aside>
@@ -253,8 +254,8 @@
       <p class="txt" style="margin:0 0 44px">네 층 모두 흡연자가 더 높아 방향이 뒤집히지 않았습니다. <b class="blue">성별·음주 구성 차이로 차이가 부풀려진 경우</b>이고, 연령대까지 나눠도 대부분의 칸에서 흡연자가 높습니다.</p></div>
     <div class="sec"><h3>차이는 술 마시는 층에서 큽니다</h3>
       <div class="boxes">
-        <div><h4>음주 층</h4><p>중앙값 차이 남 11 · 여 6<br>정상치 초과 비율 차이 12.8 · 14.1%p</p></div>
-        <div><h4>비음주 층</h4><p>중앙값 차이 남 3 · 여 2<br>정상치 초과 비율 차이 1.5 · 4.4%p</p></div>
+        <div><h4>음주 층</h4><p>중앙값 차이 남 11 · 여 6<br>정상치 초과 비율 차이<br>남 12.8 · 여 14.1%p</p></div>
+        <div><h4>비음주 층</h4><p>중앙값 차이 남 3 · 여 2<br>정상치 초과 비율 차이<br>남 1.5 · 여 4.4%p</p></div>
         <div><h4>담배 탓일까?</h4><p>한 시점 자료이고 음주량이 없습니다. 음주도 흡연과 함께 생기는 습관이라 혼재변수로 확정하지 않습니다</p></div>
       </div></div>
   </div>
@@ -318,7 +319,7 @@
   <div class="hd"><h2>재현 방법</h2><p>github.com/wjaioajqdo12-coder/eda-team8-smoking</p></div>
   <div class="body"><div class="tl">
     <div class="axis"></div>
-    <div class="st" style="left:0;top:40px"><h4>GitHub<br>저장소 열기</h4><p>노트북 4개: 00 정리, 01~03 질문</p><div class="no" style="top:230px;background:var(--blue)">01</div></div>
+    <div class="st" style="left:0;top:40px"><h4>GitHub<br>저장소 열기</h4><p>00 정리 + 01~03 질문 노트북</p><div class="no" style="top:230px;background:var(--blue)">01</div></div>
     <div class="st" style="left:355px;top:270px"><div class="no" style="top:0;background:#8E8E8E">02</div><div style="height:100px"></div><h4>Colab에서<br>노트북 열기</h4><p>00부터 순서대로 엽니다</p></div>
     <div class="st" style="left:710px;top:40px"><h4>모두<br>실행</h4><p>원본 zip은 Releases에서 자동으로 내려받습니다</p><div class="no" style="top:230px;background:var(--blue)">03</div></div>
     <div class="st" style="left:1065px;top:270px"><div class="no" style="top:0;background:#8E8E8E">04</div><div style="height:100px"></div><h4>같은 결과<br>확인</h4><p>그림과 수치가 발표 자료·<a class="lnk" href="dashboard.html">대시보드</a>와 같습니다</p></div>
@@ -357,7 +358,7 @@
 </div>
 
 <div id="bar" role="toolbar" aria-label="발표 조작">
-  <button id="prev" aria-label="이전">◀</button><span id="cnt">1 / 17</span><button id="next" aria-label="다음">▶</button>
+  <button id="prev" aria-label="이전">◀</button><span id="cnt">1 / 18</span><button id="next" aria-label="다음">▶</button>
   <button id="tocb">목차 (T)</button><button id="nb">노트 (N)</button><button id="pdf">PDF</button><button id="fs">전체화면 (F)</button>
 </div>
 <div id="toc" role="dialog" aria-label="슬라이드 목차"><div><h3>슬라이드 목차</h3><ol id="tocl"></ol><p>← → 또는 Space로 넘기기 · T 목차 · N 발표자 노트 · F 전체화면 · PDF는 인쇄 창에서 "PDF로 저장"</p></div></div>
